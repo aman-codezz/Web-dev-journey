@@ -59,30 +59,31 @@ let total_cmts = document.querySelector("#total-commits")
 let github_data = async function () {
   let response = await fetch("/api/github")
   let data = await response.json()
-  let dailyCommits = [0, 0, 0, 0, 0, 0, 0];
-  dailyCommits = data.last7Days.map(day => day.contributionCount)
-  scandal.forEach((li, index) => {
-    let value = dailyCommits[index]
-    let day = new Date(data.last7Days[index].date)
-      .toLocaleDateString("en-US", { weekday: "long" });
-    let height = Math.min(value * 10, 90)
-    li.style.height = `${height}%`
-    li.title = `${value} on ${day}`;
-  })
-  let ctrSum = dailyCommits.reduce((total, val) => {
-    return total + val
-  })
-  total_cmts.textContent = ctrSum;
-  let ctrCounts = data.last7Days.map(day => day.contributionCount);
-  let activeDays = ctrCounts.filter(count => count > 0);
-  let conversion = activeDays.length / 7 * 100;
-  conversion.hidden = true;
-  if (activeDays.length > 0) {
-    consistenc_rt.textContent = `${conversion.toFixed(1)}%`;
-    conversion.hidden = false;
-  } else {
-    consistenc_rt.textContent = "0%";
-  }
+  console.log(data)
+  // let dailyCommits = [0, 0, 0, 0, 0, 0, 0];
+  // dailyCommits = data.last7Days.map(day => day.contributionCount)
+  // scandal.forEach((li, index) => {
+  //   let value = dailyCommits[index]
+  //   let day = new Date(data.last7Days[index].date)
+  //     .toLocaleDateString("en-US", { weekday: "long" });
+  //   let height = Math.min(value * 10, 90)
+  //   li.style.height = `${height}%`
+  //   li.title = `${value} on ${day}`;
+  // })
+  // let ctrSum = dailyCommits.reduce((total, val) => {
+  //   return total + val
+  // })
+  // total_cmts.textContent = ctrSum;
+  // let ctrCounts = data.last7Days.map(day => day.contributionCount);
+  // let activeDays = ctrCounts.filter(count => count > 0);
+  // let conversion = activeDays.length / 7 * 100;
+  // conversion.hidden = true;
+  // if (activeDays.length > 0) {
+  //   consistenc_rt.textContent = `${conversion.toFixed(1)}%`;
+  //   conversion.hidden = false;
+  // } else {
+  //   consistenc_rt.textContent = "0%";
+  // }
 }
 github_data()
 
